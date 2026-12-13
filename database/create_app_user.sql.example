@@ -1,0 +1,16 @@
+-- Jalankan bagian ini dengan akun administrator MySQL.
+-- GANTI teks GANTI_PASSWORD_KUAT dengan password kuat milik aplikasi.
+-- Jangan masukkan password asli ke GitHub atau screenshot publik.
+
+CREATE USER IF NOT EXISTS 'perpus_app'@'localhost'
+IDENTIFIED BY 'GANTI_PASSWORD_KUAT';
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON perpustakaan_db.*
+TO 'perpus_app'@'localhost';
+
+-- Verifikasi hak akses:
+SHOW GRANTS FOR 'perpus_app'@'localhost';
+
+-- Catatan: FLUSH PRIVILEGES tidak diperlukan setelah CREATE USER/GRANT,
+-- karena MySQL langsung menerapkan perubahan tersebut.
