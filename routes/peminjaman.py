@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from services.peminjaman_service import (
+from service.peminjaman_service import (
     ServiceError,
     ValidationError,
     create_peminjaman,

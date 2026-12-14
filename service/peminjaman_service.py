@@ -130,33 +130,14 @@ def _extract_buku_ids(payload):
 
 
 def _trigger_hitung_denda(cursor, id_detail, tanggal_jatuh_tempo, tanggal_kembali):
-    """
-    Integrasi dengan modul Anggota 4 (services/denda_service.py).
-    Meneruskan cursor transaksi aktif agar penyimpanan denda ikut COMMIT/ROLLBACK
-    secara atomik bersama proses pengembalian.
-    """
-    hari_terlambat = max(0, (tanggal_kembali - tanggal_jatuh_tempo).days)
+    from service.denda_service import hitung_dan_simpan_denda
 
-    try:
-        # Kontrak fungsi yang disepakati bersama Anggota 4:
-        # hitung_dan_simpan_denda(cursor, id_detail, tanggal_jatuh_tempo, tanggal_kembali)
-        from services.denda_service import hitung_dan_simpan_denda
-
-        return hitung_dan_simpan_denda(
-            cursor=cursor,
-            id_detail=id_detail,
-            tanggal_jatuh_tempo=tanggal_jatuh_tempo,
-            tanggal_kembali=tanggal_kembali,
-        )
-    except ImportError:
-        # Fallback sementara jika modul Anggota 4 belum digabungkan ke branch ini
-        return {
-            "id_detail": id_detail,
-            "hari_terlambat": hari_terlambat,
-            "tarif_per_hari": 0,
-            "total_denda": 0,
-            "status_integrasi": "menunggu_modul_anggota_4",
-        }
+    return hitung_dan_simpan_denda(
+        cursor=cursor,
+        id_detail=id_detail,
+        tanggal_jatuh_tempo=tanggal_jatuh_tempo,
+        tanggal_kembali=tanggal_kembali,
+    )
 
 
 # ==============================================================================
