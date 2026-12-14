@@ -1,0 +1,103 @@
+{
+  "info": {
+    "_postman_id": "a9f4e4ca-4f02-4f2a-91ba-anggota2crud",
+    "name": "Sistem Perpustakaan - Anggota 2 CRUD",
+    "description": "Pengujian 10 endpoint CRUD Buku dan Anggota. Ubah collection variables base_url, buku_id, dan anggota_id sesuai server/database pengujian.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:5000" },
+    { "key": "buku_id", "value": "1" },
+    { "key": "anggota_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Buku",
+      "item": [
+        {
+          "name": "GET - Daftar Buku",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/buku" }
+        },
+        {
+          "name": "GET - Detail Buku",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/buku/{{buku_id}}" }
+        },
+        {
+          "name": "POST - Tambah Buku",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": [
+              "if (pm.response.code === 201) {",
+              "  const body = pm.response.json();",
+              "  if (body.data && body.data.id_buku) pm.collectionVariables.set('buku_id', body.data.id_buku);",
+              "}"
+            ] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"isbn\": \"9786020324784\",\n  \"judul\": \"Laskar Pelangi\",\n  \"penulis\": \"Andrea Hirata\",\n  \"penerbit\": \"Bentang Pustaka\",\n  \"tahun_terbit\": 2005,\n  \"kategori\": \"Novel\",\n  \"stok_total\": 5\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/buku"
+          }
+        },
+        {
+          "name": "PUT - Ubah Buku",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"kategori\": \"Fiksi\",\n  \"stok_total\": 6,\n  \"stok_tersedia\": 5\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/buku/{{buku_id}}"
+          }
+        },
+        {
+          "name": "DELETE - Hapus Buku",
+          "request": { "method": "DELETE", "header": [], "url": "{{base_url}}/api/buku/{{buku_id}}" }
+        }
+      ]
+    },
+    {
+      "name": "Anggota",
+      "item": [
+        {
+          "name": "GET - Daftar Anggota",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/anggota" }
+        },
+        {
+          "name": "GET - Detail Anggota",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/anggota/{{anggota_id}}" }
+        },
+        {
+          "name": "POST - Tambah Anggota",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": [
+              "if (pm.response.code === 201) {",
+              "  const body = pm.response.json();",
+              "  if (body.data && body.data.id_anggota) pm.collectionVariables.set('anggota_id', body.data.id_anggota);",
+              "}"
+            ] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nama\": \"Nama Contoh\",\n  \"email\": \"contoh.anggota@example.com\",\n  \"no_hp\": \"081234567890\",\n  \"alamat\": \"Gresik\",\n  \"status\": \"aktif\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/anggota"
+          }
+        },
+        {
+          "name": "PUT - Ubah Anggota",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"no_hp\": \"081234567891\",\n  \"alamat\": \"Manyar, Gresik\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{base_url}}/api/anggota/{{anggota_id}}"
+          }
+        },
+        {
+          "name": "DELETE - Hapus Anggota",
+          "request": { "method": "DELETE", "header": [], "url": "{{base_url}}/api/anggota/{{anggota_id}}" }
+        }
+      ]
+    }
+  ]
+}
