@@ -15,3 +15,11 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Frontend dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Frontend dependencies
+frontend/node_modules/
+frontend/dist/

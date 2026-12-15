@@ -1,0 +1,23 @@
+-- USE perpustakaan_db;
+
+-- CREATE TABLE IF NOT EXISTS users (
+--     id_user INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+--     id_anggota INT UNSIGNED NULL UNIQUE,
+--     nama VARCHAR(100) NOT NULL,
+--     email VARCHAR(120) NOT NULL UNIQUE,
+--     password_hash VARCHAR(255) NOT NULL,
+--     role ENUM('admin', 'petugas', 'anggota')
+--         NOT NULL DEFAULT 'anggota',
+--     status ENUM('aktif', 'nonaktif')
+--         NOT NULL DEFAULT 'aktif',
+--     created_at TIMESTAMP NOT NULL
+--         DEFAULT CURRENT_TIMESTAMP,
+
+--     CONSTRAINT fk_users_anggota
+--         FOREIGN KEY (id_anggota)
+--         REFERENCES anggota(id_anggota)
+--         ON UPDATE CASCADE
+--         ON DELETE RESTRICT
+-- ) ENGINE=InnoDB
+--   DEFAULT CHARSET=utf8mb4
+--   COLLATE=utf8mb4_unicode_ci;

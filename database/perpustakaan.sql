@@ -92,6 +92,7 @@
 --     CONSTRAINT chk_denda_nonnegatif CHECK (tarif_per_hari >= 0 AND total_denda >= 0)
 -- );
 
+
 -- DATA AWAL: 5 buku. INSERT IGNORE menjaga seed tidak berulang
 -- selama ISBN yang sama sudah ada.
 -- INSERT IGNORE INTO buku
